@@ -1,35 +1,46 @@
-# Ev2-DAM · Punto Verde (MVP académico)
+# 📱 App de Repaso, Autoevaluación y Análisis de Casos Aplicados (MVP - Caso 004D)
 
-App Android (Kotlin + Jetpack Compose + Material 3) para que estudiantes en formación
-guarden y administren sus documentos de estudio **sin conexión**. Todos los datos son ficticios.
+Aplicación móvil nativa desarrollada en **Kotlin** con **Jetpack Compose** y **Material Design 3**, diseñada bajo una arquitectura **MVVM** con enfoque **Offline-First**. El proyecto responde al desafío académico de fortalecer el estudio, repaso de normativas, resolución de trivias y análisis de situaciones aplicadas para estudiantes en formación (ESFOCAR), garantizando operatividad continua incluso en zonas sin conectividad.
 
-## Funciones de esta etapa
-1. **Bienvenida** con perfiles de prueba (Estudiante Demo A, B y C).
-2. **Listado de documentos** del usuario, con datos de prueba precargados.
-3. **Cargar documento** desde el selector de archivos del sistema (se copia al almacenamiento privado de la app).
-4. **Eliminar documento** (con confirmación; borra el registro y el archivo).
-5. **Aislamiento por usuario**: cada perfil ve y puede borrar únicamente sus propios documentos.
+> **Nota de Alcance y Seguridad:** Este proyecto corresponde a un **MVP académico** alineado con los parámetros de la Evaluación Final Transversal (DSY1105). Opera exclusivamente con datos ficticios y sintéticos, sin conexión a sistemas o bases de datos reales de la institución.
 
-## Arquitectura (MVVM)
-```
-ui/screens      -> BienvenidaScreen, DocumentosScreen   (solo dibujan y avisan eventos)
-ui/navigation   -> AppNavegacion                         (bienvenida -> documentos/{usuarioId})
-viewmodel       -> BienvenidaViewModel, DocumentosViewModel (estado de pantalla + lógica de UI)
-data            -> DocumentoRepository, Room (Usuario, Documento, DAOs, AppDatabase, DatosDePrueba)
-util            -> Formato (tamaño y fecha legibles)
-```
+---
 
-## Perfiles de prueba
-| Perfil | Código | Documentos de ejemplo |
-|---|---|---|
-| Estudiante Demo A | DEMO-001 | 3 |
-| Estudiante Demo B | DEMO-002 | 2 |
-| Estudiante Demo C | DEMO-003 | 0 (prueba de lista vacía) |
+## 👥 Equipo de Desarrollo y Distribución de Responsabilidades
 
-> Los datos de prueba se insertan una sola vez, al crear la base de datos. Para volver a
-> generarlos: desinstalar la app o "Borrar datos" desde los ajustes del teléfono.
+| Integrante     | Rol Principal y Responsabilidades Técnicas |
+|:---------------| :--- |
+| **Ignacio**    | • **Contexto y Alineación EFT:** Modelado del dominio académico (Caso 004D) y reglas de negocio.<br>• **Interfaz y Navegación:** Diseño en Jetpack Compose con Material 3 (`BienvenidaScreen`, `LoginScreen`, `DocumentosScreen`, `PerfilScreen`) y rutas en `AppNavegacion.kt`.<br>• **Gestión de Estado y Validaciones:** Implementación de `ViewModels`, validaciones de formularios y utilidades (`Formato.kt`).<br>• **Integración API Externa:** Consumo de servicios REST externos mediante Retrofit.<br>• **Documentación Técnica:** Arquitectura, especificaciones funcionales y manual de despliegue. |
+| **Tomas Mery** | • **Persistencia Local (Offline-First):** Configuración de Room/SQLite (`AppDatabase`, DAOs, entidades y `DatosDePrueba.kt`).<br>• **Microservicios Propios:** Conexión mediante Retrofit con el backend desarrollado en Spring Boot.<br>• **Seguridad y Recursos Nativos:** Gestión de archivos locales (`FileProvider`, `assets/ejemplos/`) y cifrado de credenciales (`SeguridadClave.kt`).<br>• **Calidad y Entrega:** Pruebas unitarias (`JUnit`) y generación del APK firmado en modo `release`. |
 
-## Pruebas
-- Unitarias (JVM): `./gradlew testDebugUnitTest`
-- Instrumentadas (emulador/teléfono): `./gradlew connectedDebugAndroidTest`
-  (`AislamientoDocumentosTest` verifica que un usuario no ve ni borra documentos ajenos).
+---
+
+## 🏗️ Arquitectura del Software (MVVM + Offline-First)
+
+La aplicación implementa el patrón **Model-View-ViewModel (MVVM)** desacoplando la interfaz declarativa de la lógica de negocio y las fuentes de datos:
+
+```text
+┌───────────────────────────────────────────────────────────┐
+│                 CAPA DE PRESENTACIÓN (UI)                 │
+│  Jetpack Compose + Material 3 + Navigation (AppNavegacion)│
+└─────────────────────────────┬─────────────────────────────┘
+                              │ Observa StateFlow / Estado
+                              ▼
+┌───────────────────────────────────────────────────────────┐
+│                  CAPA DE LÓGICA (ViewModel)               │
+│   BienvenidaViewModel │ DocumentosViewModel │ SesionVM    │
+└─────────────────────────────┬─────────────────────────────┘
+                              │ Invoca casos de uso / datos
+                              ▼
+┌───────────────────────────────────────────────────────────┐
+│               CAPA DE DATOS (Repositories)                │
+│         DocumentoRepository   │   UsuarioRepository       │
+└──────────────┬─────────────────────────────┬──────────────┘
+               │ (Local / Offline)           │ (Remoto / Online)
+               ▼                             ▼
+┌──────────────────────────────┐ ┌──────────────────────────┐
+│    Persistencia Local        │ │   Servicios REST         │
+│ • Room DB (AppDatabase)      │ │ • Microservicios Spring  │
+│ • DAOs (Usuario / Documento) │ │   Boot (Retrofit)        │
+│ • Assets locales (PDF/DOCX)  │ │ • API Externa (Retrofit) │
+└──────────────────────────────┘ └──────────────────────────┘
