@@ -17,6 +17,8 @@ fun PerfilScreen(
     cargando: Boolean,
     error: String?,
     mensaje: String?,
+    modoOscuro: Boolean,
+    onCambiarModoOscuro: (Boolean) -> Unit,
     onGuardar: (String, String) -> Unit,
     onDocumentos: () -> Unit,
     onCerrarSesion: () -> Unit,
@@ -57,6 +59,35 @@ fun PerfilScreen(
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.primary
             )
+            Card(
+                modifier = Modifier.widthIn(max = 480.dp)
+                .fillMaxWidth
+            ){
+                Row(
+                    modifier = Modifier.fillMaxWidth
+                    .padding(horizontal = 24.dp, vertical = 16.dp,
+                    .verticalAlignment = Alignment.CenterVertically,
+                    .horizontalArrangement = Arrangement.SpaceBetween))
+                    {
+                        Column(
+                            modifier = Modifier.weight(1f)
+                        ){
+                            Text(
+                                Text = "Modo oscuro",
+                                Style = MaterialTheme.typography.titlemedium
+                            )
+                            Text(
+                                Text = "Ideal para estudios nocturnos",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Switch(
+                            checked = modoOscuro,
+                            onCheckedChange = onCambiarModoOscuro
+                        )
+                }
+            }
 
             Card(
                 modifier = Modifier

@@ -28,7 +28,14 @@ class MainActivity : ComponentActivity() {
             val temaSistema = isSystemInDarkTheme()
             var modoOscuro by remember {mutableStateOf(preferencia.getBoolean("modo_oscuro", temaSistema))}
             EjemplosFuncionesNativasTheme(darkTheme = modoOscuro) {
-                AppNavegacion(repositorio)}
+                AppNavegacion(
+                    repositorio = repositorio,
+                    modoOscuro = modoOscuro,
+                    onCambiarModoOscuro = { nuevoValor ->
+                        modoOscuro = nuevoValor
+                        preferencia.edit().putBoolean("modo_oscuro", nuevoValor).apply()
+                    }
+                )}
         }
     }
 }
