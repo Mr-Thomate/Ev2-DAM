@@ -20,10 +20,7 @@ import com.fabiancg.ejemplosfuncionesnativas.viewmodel.SesionViewModel
 import com.fabiancg.ejemplosfuncionesnativas.ui.screens.TriviaScreen
 
 @Composable
-fun AppNavegacion(repositorio: DocumentoRepository) {
-    modoOscuro: Boolean,
-    onCambiarModoOscuro: (Boolean) -> Unit
-    
+fun AppNavegacion(repositorio: DocumentoRepository, modoOscuro: Boolean, onCambiarModoOscuro: (Boolean) -> Unit) {
     val contexto = LocalContext.current.applicationContext
 
     val usuarios = remember(contexto) {

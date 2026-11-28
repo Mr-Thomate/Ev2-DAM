@@ -61,34 +61,38 @@ fun PerfilScreen(
                 color = MaterialTheme.colorScheme.primary
             )
             Card(
-                modifier = Modifier.widthIn(max = 480.dp)
-                .fillMaxWidth
-            ){
+                modifier = Modifier
+                    .widthIn(max = 480.dp)
+                    .fillMaxWidth()
+            ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth
-                    .padding(horizontal = 24.dp, vertical = 16.dp,
-                    .verticalAlignment = Alignment.CenterVertically,
-                    .horizontalArrangement = Arrangement.SpaceBetween))
-                    {
-                        Column(
-                            modifier = Modifier.weight(1f)
-                        ){
-                            Text(
-                                Text = "Modo oscuro",
-                                Style = MaterialTheme.typography.titlemedium
-                            )
-                            Text(
-                                Text = "Ideal para estudios nocturnos",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Switch(
-                            checked = modoOscuro,
-                            onCheckedChange = onCambiarModoOscuro
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "Modo oscuro",
+                            style = MaterialTheme.typography.titleMedium
                         )
+                        Text(
+                            text = "Ideal para estudios nocturnos",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = modoOscuro,
+                        onCheckedChange = onCambiarModoOscuro
+                    )
+
                 }
             }
+
 
             Card(
                 modifier = Modifier
