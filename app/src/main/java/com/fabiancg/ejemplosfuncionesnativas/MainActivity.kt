@@ -1,9 +1,15 @@
 package com.fabiancg.ejemplosfuncionesnativas
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.fabiancg.ejemplosfuncionesnativas.data.DocumentoRepository
 import com.fabiancg.ejemplosfuncionesnativas.ui.navigation.AppNavegacion
 import com.fabiancg.ejemplosfuncionesnativas.ui.theme.EjemplosFuncionesNativasTheme
@@ -16,10 +22,20 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val preferencia = getSharedPreferences("ajuste_esfocar", Context.MODE_PRIVATE)
         setContent {
-            EjemplosFuncionesNativasTheme {
-                AppNavegacion(repositorio)
-            }
+            val temaSistema = isSystemInDarkTheme()
+            var modoOscuro by remember {mutableStateOf(preferencia.getBoolean("modo_oscuro", temaSistema))}
+            EjemplosFuncionesNativasTheme(darkTheme = modoOscuro) {
+                AppNavegacion(
+                    repositorio = repositorio,
+                    modoOscuro = modoOscuro,
+                    onCambiarModoOscuro = { nuevoValor ->
+                        modoOscuro = nuevoValor
+                        preferencia.edit().putBoolean("modo_oscuro", nuevoValor).apply()
+                    }
+                )}
         }
     }
 }
