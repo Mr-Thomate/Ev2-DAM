@@ -17,6 +17,7 @@ import com.fabiancg.ejemplosfuncionesnativas.ui.screens.LoginScreen
 import com.fabiancg.ejemplosfuncionesnativas.ui.screens.PerfilScreen
 import com.fabiancg.ejemplosfuncionesnativas.viewmodel.DocumentosViewModel
 import com.fabiancg.ejemplosfuncionesnativas.viewmodel.SesionViewModel
+import com.fabiancg.ejemplosfuncionesnativas.ui.screens.TriviaScreen
 
 @Composable
 fun AppNavegacion(repositorio: DocumentoRepository) {
@@ -90,6 +91,11 @@ fun AppNavegacion(repositorio: DocumentoRepository) {
                                 launchSingleTop = true
                             }
                         },
+                        onTrivia = {
+                            navController.navigate("trivia") {
+                                launchSingleTop = true
+                            }
+                        },
                         onCerrarSesion = salir,
                         onLimpiarMensajes = sesion::limpiarMensajes
                     )
@@ -107,6 +113,13 @@ fun AppNavegacion(repositorio: DocumentoRepository) {
                     DocumentosScreen(
                         viewModel = documentos,
                         onCerrarSesion = salir
+                    )
+                }
+                composable("trivia") {
+                    TriviaScreen(
+                        onVolver = {
+                            navController.popBackStack()
+                        }
                     )
                 }
             }

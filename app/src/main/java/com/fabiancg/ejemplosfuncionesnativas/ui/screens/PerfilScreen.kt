@@ -20,7 +20,8 @@ fun PerfilScreen(
     onGuardar: (String, String) -> Unit,
     onDocumentos: () -> Unit,
     onCerrarSesion: () -> Unit,
-    onLimpiarMensajes: () -> Unit
+    onLimpiarMensajes: () -> Unit,
+    onTrivia: () -> Unit
 ) {
     var nombre by rememberSaveable(
         usuario.id,
@@ -138,6 +139,13 @@ fun PerfilScreen(
             ) {
                 Text("Mis documentos")
             }
+            Button(
+                onClick = onTrivia,
+                enabled = !cargando,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Realizar un ensayo")
+            }
 
             OutlinedButton(
                 onClick = onCerrarSesion,
@@ -146,6 +154,7 @@ fun PerfilScreen(
             ) {
                 Text("Cerrar sesión")
             }
+
         }
     }
 }
