@@ -29,12 +29,12 @@ El proyecto fue desarrollado de forma colaborativa aplicando control de versione
 
 * **Institución:** Duoc UC — Ingeniería en Informática
 * **Asignatura:** Desarrollo de Aplicaciones Móviles
-* **Docente:** `[Nombre del Profesor]`
+* **Docente:** `Fabian carvacho`
 * **Servicio Cloud (Backend):** `https://triviaesfocar.onrender.com/`
 
 | Integrante | Rol Principal | Responsabilidades Técnicas Implementadas |
 | :--- | :--- | :--- |
-| **`[Nombre Compañero]`** | Arquitectura Base y Persistencia Local | • Configuración inicial del proyecto Android, dependencias Gradle y estructura base **MVVM**.<br>• Implementación de base de datos local con **Room (SQLite)**: entidad `@Entity` (`Usuario`), interfaz `@Dao` (`UsuarioDao`), `AppDatabase` y `DocumentoRepository`.<br>• Desarrollo de las pantallas iniciales (`BienvenidaScreen`, `LoginScreen`, `DocumentosScreen`) y flujo base de navegación. |
+| **`Tomas Mery`** | Arquitectura Base y Persistencia Local | • Configuración inicial del proyecto Android, dependencias Gradle y estructura base **MVVM**.<br>• Implementación de base de datos local con **Room (SQLite)**: entidad `@Entity` (`Usuario`), interfaz `@Dao` (`UsuarioDao`), `AppDatabase` y `DocumentoRepository`.<br>• Desarrollo de las pantallas iniciales (`BienvenidaScreen`, `LoginScreen`, `DocumentosScreen`) y flujo base de navegación. |
 | **Ignacio Fuentes** | UI Reactiva, Módulo Trivia y Backend Cloud | • Diseño de `PerfilScreen` con Material Design 3 (`Scaffold`, `Card`, `Row`, `Column`, `Arrangement.spacedBy`).<br>• Personalización de tema institucional en `Theme.kt` (`dynamicColor = false`) y persistencia de modo oscuro con `SharedPreferences` (`.apply()`).<br>• Implementación de **State Hoisting** entre `MainActivity`, `AppNavegacion` y pantallas hijas.<br>• Desarrollo de `TriviaScreen` y `TriviaViewModel` con manejo de corrutinas (`viewModelScope`) y tolerancia a fallos (`try / catch / finally`).<br>• Integración de red con **Retrofit** (`RetrofitClient`, `TriviaApiService`) y desarrollo del backend en **Java Spring Boot** (`TriviaController`, `TriviaService`, `PreguntaTrivia`) desplegado con **Docker** en **Render**. |
 
 ---
@@ -162,8 +162,8 @@ El backend está desarrollado en **Java con Spring Boot**, empaquetado mediante 
 ### Pasos para ejecutar el cliente Android
 1. Clonar este repositorio:
    ```bash
-   git clone https://github.com/[tu-usuario]/[nombre-del-repo].git
-   ```
+   git clone 
+   ```https://github.com/Mr-Thomate/Ev2-DAM.git
 2. Abrir la carpeta del proyecto móvil en **Android Studio** y esperar la sincronización de dependencias de **Gradle**.
 3. Verificar que `RetrofitClient.kt` apunte a la URL activa de producción (`https://triviaesfocar.onrender.com/`).
 4. Seleccionar el dispositivo destino y presionar **Run (`Shift + F10`)**.
