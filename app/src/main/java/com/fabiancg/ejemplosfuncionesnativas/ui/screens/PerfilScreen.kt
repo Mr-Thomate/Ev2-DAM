@@ -23,7 +23,8 @@ fun PerfilScreen(
     onDocumentos: () -> Unit,
     onCerrarSesion: () -> Unit,
     onLimpiarMensajes: () -> Unit,
-    onTrivia: () -> Unit
+    onTrivia: () -> Unit,
+    onWikipedia: () -> Unit
 ) {
     var nombre by rememberSaveable(
         usuario.id,
@@ -180,6 +181,13 @@ fun PerfilScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Realizar un ensayo")
+            }
+            Button(
+                onClick = onWikipedia,
+                enabled = !cargando,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Consultar en Wikipedia")
             }
 
             OutlinedButton(

@@ -36,6 +36,7 @@ import com.fabiancg.ejemplosfuncionesnativas.viewmodel.TriviaViewModel
 
 @Composable
 fun TriviaScreen(
+    codigoEstudiante: String,
     triviaViewModel: TriviaViewModel = viewModel(),
     onVolver: () -> Unit = {}
 ){
@@ -241,7 +242,7 @@ fun TriviaScreen(
                     if (yaRespondio) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Button(
-                            onClick = { triviaViewModel.siguientePregunta() },
+                            onClick = { triviaViewModel.siguientePregunta(codigoEstudiante) },
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp)
                         ) {
