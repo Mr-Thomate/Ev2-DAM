@@ -50,6 +50,8 @@ class UsuarioRepository(
             )
         }
 
+        UsuarioNube.registrarEnSegundoPlano(nombreLimpio, codigoLimpio, clave)
+
         // La pantalla recibe los datos del perfil sin el hash.
         return usuario.copy(
             id = id,
@@ -72,6 +74,19 @@ class UsuarioRepository(
         }
 
         val usuario = dao.buscarPorCodigo(codigoLimpio)
+        // Si no está en el teléfono, se busca en la nube y se guarda aquí
+        if (usuario == null) {
+            val remoto = UsuarioNube.recuperar(codigoLimpio, clave)
+            if (remoto != null) {
+                val nuevo = Usuario(
+                    nombre = remoto.nombre,
+                    codigo = remoto.codigo,
+                    claveProtegida = withContext(Dispatchers.Default) { SeguridadClave.proteger(clave) }
+                )
+                return nuevo.copy(id = dao.insertar(nuevo), claveProtegida = null)
+            }
+        }
+
         val protegida = usuario?.claveProtegida
 
         val correcta = if (protegida == null) {
@@ -88,6 +103,7 @@ class UsuarioRepository(
             )
         }
 
+        UsuarioNube.registrarEnSegundoPlano(usuario.nombre, usuario.codigo, clave)
         return usuario.copy(claveProtegida = null)
     }
 
@@ -119,6 +135,7 @@ class UsuarioRepository(
             "No se encontró el usuario."
         }
 
+        UsuarioNube.editarEnSegundoPlano(nombreLimpio, codigoLimpio)
         return usuario.copy(claveProtegida = null)
     }
 

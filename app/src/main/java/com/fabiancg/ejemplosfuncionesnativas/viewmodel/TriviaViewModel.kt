@@ -1,9 +1,11 @@
 package com.fabiancg.ejemplosfuncionesnativas.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.fabiancg.ejemplosfuncionesnativas.data.PreguntaTrivia
-import com.fabiancg.ejemplosfuncionesnativas.data.RetrofitClient
+import com.fabiancg.ejemplosfuncionesnativas.data.ResultadoTrivia
+import com.fabiancg.ejemplosfuncionesnativas.data.TriviaRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,7 +22,8 @@ data class TriviaUiState(
     val error: String? = null
 )
 
-class TriviaViewModel : ViewModel() {
+class TriviaViewModel(application: Application) : AndroidViewModel(application) {
+    private val repositorio = TriviaRepository(application)
     private val _uiState = MutableStateFlow(TriviaUiState())
     val uiState: StateFlow<TriviaUiState> = _uiState.asStateFlow()
 
@@ -32,7 +35,8 @@ class TriviaViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.update { it.copy(cargando = true, error = null) }
             try {
-                val preguntas = RetrofitClient.triviaApiService.obtenerTrivias()
+                // Primero lo guardado en el teléfono; si no hay nada, se descarga
+                val preguntas = repositorio.leerPreguntas().ifEmpty { repositorio.descargarPreguntas() }
                 _uiState.update {
                     it.copy(
                         preguntas = preguntas,
@@ -47,7 +51,7 @@ class TriviaViewModel : ViewModel() {
                 _uiState.update {
                     it.copy(
                         cargando = false,
-                        error = "No se pudo conectar con el servidor: ${e.localizedMessage ?: "Error de red"}"
+                        error = "Conéctate a internet una vez para descargar las preguntas."
                     )
                 }
 
@@ -69,8 +73,9 @@ class TriviaViewModel : ViewModel() {
         }
     }
 
-    fun siguientePregunta(){
+    fun siguientePregunta(codigoEstudiante: String){
         val estadoActual = _uiState.value
+        if (estadoActual.triviaTerminada) return
         val siguienteIndice = estadoActual.indiceActual + 1
 
         if(siguienteIndice < estadoActual.preguntas.size){
@@ -81,6 +86,14 @@ class TriviaViewModel : ViewModel() {
                 )
             }
         }else{
+            repositorio.agregarResultado(
+                ResultadoTrivia(
+                    codigoEstudiante = codigoEstudiante,
+                    puntaje = estadoActual.puntaje,
+                    totalPreguntas = estadoActual.preguntas.size
+                )
+            )
+            viewModelScope.launch { repositorio.sincronizar() }
             _uiState.update {
                 it.copy(
                     triviaTerminada = true
