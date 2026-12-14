@@ -4,7 +4,6 @@ import com.fabiancg.ejemplosfuncionesnativas.util.formatearTamano
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-
 class FormatoTest {
 
     @Test

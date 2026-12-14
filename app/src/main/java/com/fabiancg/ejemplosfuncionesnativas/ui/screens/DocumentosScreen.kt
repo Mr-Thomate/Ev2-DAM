@@ -66,7 +66,7 @@ private val TIPOS_PERMITIDOS = arrayOf(
 @Composable
 fun DocumentosScreen(
     viewModel: DocumentosViewModel,
-    onCerrarSesion: () -> Unit
+    onVolver: () -> Unit
 ) {
     val estado by viewModel.estado.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -132,10 +132,10 @@ fun DocumentosScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onCerrarSesion) {
+                    IconButton(onClick = onVolver) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Cerrar sesión y volver a la bienvenida"
+                            contentDescription = "Volver"
                         )
                     }
                 },

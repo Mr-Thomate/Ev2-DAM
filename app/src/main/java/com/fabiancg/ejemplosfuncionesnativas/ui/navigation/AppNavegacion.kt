@@ -79,6 +79,12 @@ fun AppNavegacion(repositorio: DocumentoRepository, modoOscuro: Boolean, onCambi
                 sesion.cerrarSesion()
             }
 
+            // Vuelve a la pantalla de inicio sin cerrar la sesión.
+            // El botón de retroceso del teléfono hace lo mismo por defecto con el NavHost.
+            val volver: () -> Unit = {
+                navController.popBackStack("inicio", inclusive = false)
+            }
+
             NavHost(
                 navController = navController,
                 startDestination = "inicio"
@@ -121,15 +127,13 @@ fun AppNavegacion(repositorio: DocumentoRepository, modoOscuro: Boolean, onCambi
 
                     DocumentosScreen(
                         viewModel = documentos,
-                        onCerrarSesion = salir
+                        onVolver = volver
                     )
                 }
                 composable("trivia") {
                     TriviaScreen(
                         codigoEstudiante = usuario.codigo,
-                        onVolver = {
-                            navController.popBackStack()
-                        }
+                        onVolver = volver
                     )
                 }
             }
