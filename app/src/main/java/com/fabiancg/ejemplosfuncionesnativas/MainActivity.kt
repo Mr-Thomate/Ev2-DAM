@@ -1,6 +1,7 @@
 package com.fabiancg.ejemplosfuncionesnativas
 
 import android.content.Context
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -22,7 +23,7 @@ import com.fabiancg.ejemplosfuncionesnativas.ui.components.AvisoConexionBarra
 import com.fabiancg.ejemplosfuncionesnativas.ui.navigation.AppNavegacion
 import com.fabiancg.ejemplosfuncionesnativas.ui.theme.EjemplosFuncionesNativasTheme
 import com.fabiancg.ejemplosfuncionesnativas.viewmodel.ConexionViewModel
-
+import com.fabiancg.ejemplosfuncionesnativas.ui.screens.SplashScreen
 class MainActivity : ComponentActivity() {
 
     // "by lazy": el repositorio se crea la primera vez que se usa y se reutiliza después.
@@ -39,6 +40,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val temaSistema = isSystemInDarkTheme()
             var modoOscuro by remember { mutableStateOf(preferencia.getBoolean("modo_oscuro", temaSistema)) }
+            var mostrarSplash by rememberSaveable { mutableStateOf(true) }
             val aviso by conexionViewModel.aviso.collectAsStateWithLifecycle()
 
             EjemplosFuncionesNativasTheme(darkTheme = modoOscuro) {
@@ -56,6 +58,9 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.align(Alignment.BottomCenter)
                     ) {
                         aviso?.let { AvisoConexionBarra(it) }
+                    }
+                    if (mostrarSplash) {
+                        SplashScreen(onTerminar = { mostrarSplash = false })
                     }
                 }
             }
