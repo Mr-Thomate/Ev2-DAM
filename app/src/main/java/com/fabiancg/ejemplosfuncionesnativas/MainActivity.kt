@@ -30,7 +30,6 @@ class MainActivity : ComponentActivity() {
     // "by lazy": el repositorio se crea la primera vez que se usa y se reutiliza después.
     private val repositorio by lazy { DocumentoRepository.crear(applicationContext) }
 
-    // Vigila la conexión y sincroniza los datos cuando vuelve internet
     private val conexionViewModel: ConexionViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,7 +41,6 @@ class MainActivity : ComponentActivity() {
             val temaSistema = isSystemInDarkTheme()
             var modoOscuro by remember { mutableStateOf(preferencia.getBoolean("modo_oscuro", temaSistema)) }
             val aviso by conexionViewModel.aviso.collectAsStateWithLifecycle()
-            // La bienvenida se muestra una sola vez; rememberSaveable evita repetirla al rotar la pantalla.
             var mostrarSplash by rememberSaveable { mutableStateOf(true) }
 
             EjemplosFuncionesNativasTheme(darkTheme = modoOscuro) {
@@ -62,7 +60,6 @@ class MainActivity : ComponentActivity() {
                         aviso?.let { AvisoConexionBarra(it) }
                     }
 
-                    // Va encima de la app: mientras se anima, la app ya se está preparando debajo.
                     if (mostrarSplash) {
                         SplashScreen(onTerminar = { mostrarSplash = false })
                     }
