@@ -1,5 +1,6 @@
 package com.fabiancg.ejemplosfuncionesnativas.ui.navigation
 
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,10 +19,13 @@ import com.fabiancg.ejemplosfuncionesnativas.ui.screens.PerfilScreen
 import com.fabiancg.ejemplosfuncionesnativas.viewmodel.DocumentosViewModel
 import com.fabiancg.ejemplosfuncionesnativas.viewmodel.SesionViewModel
 import com.fabiancg.ejemplosfuncionesnativas.ui.screens.TriviaScreen
+import com.fabiancg.ejemplosfuncionesnativas.ui.screens.WikipediaActivity
 
 @Composable
 fun AppNavegacion(repositorio: DocumentoRepository, modoOscuro: Boolean, onCambiarModoOscuro: (Boolean) -> Unit) {
     val contexto = LocalContext.current.applicationContext
+    // Para abrir otra Activity se usa el contexto de la pantalla, no el de la aplicación
+    val actividad = LocalContext.current
 
     val usuarios = remember(contexto) {
         UsuarioRepository(
@@ -98,6 +102,9 @@ fun AppNavegacion(repositorio: DocumentoRepository, modoOscuro: Boolean, onCambi
                                 launchSingleTop = true
                             }
                         },
+                        onWikipedia = {
+                            actividad.startActivity(Intent(actividad, WikipediaActivity::class.java))
+                        },
                         onCerrarSesion = salir,
                         onLimpiarMensajes = sesion::limpiarMensajes
                     )
@@ -119,6 +126,7 @@ fun AppNavegacion(repositorio: DocumentoRepository, modoOscuro: Boolean, onCambi
                 }
                 composable("trivia") {
                     TriviaScreen(
+                        codigoEstudiante = usuario.codigo,
                         onVolver = {
                             navController.popBackStack()
                         }
