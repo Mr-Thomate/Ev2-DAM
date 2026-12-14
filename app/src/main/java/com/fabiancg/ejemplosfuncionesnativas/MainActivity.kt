@@ -15,13 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fabiancg.ejemplosfuncionesnativas.data.DocumentoRepository
 import com.fabiancg.ejemplosfuncionesnativas.ui.components.AvisoConexionBarra
 import com.fabiancg.ejemplosfuncionesnativas.ui.navigation.AppNavegacion
-import com.fabiancg.ejemplosfuncionesnativas.ui.screens.SplashScreen
 import com.fabiancg.ejemplosfuncionesnativas.ui.theme.EjemplosFuncionesNativasTheme
 import com.fabiancg.ejemplosfuncionesnativas.viewmodel.ConexionViewModel
 
@@ -30,6 +28,7 @@ class MainActivity : ComponentActivity() {
     // "by lazy": el repositorio se crea la primera vez que se usa y se reutiliza después.
     private val repositorio by lazy { DocumentoRepository.crear(applicationContext) }
 
+    // Vigila la conexión y sincroniza los datos cuando vuelve internet
     private val conexionViewModel: ConexionViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,7 +40,6 @@ class MainActivity : ComponentActivity() {
             val temaSistema = isSystemInDarkTheme()
             var modoOscuro by remember { mutableStateOf(preferencia.getBoolean("modo_oscuro", temaSistema)) }
             val aviso by conexionViewModel.aviso.collectAsStateWithLifecycle()
-            var mostrarSplash by rememberSaveable { mutableStateOf(true) }
 
             EjemplosFuncionesNativasTheme(darkTheme = modoOscuro) {
                 Box(modifier = Modifier.fillMaxSize()) {
@@ -58,10 +56,6 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.align(Alignment.BottomCenter)
                     ) {
                         aviso?.let { AvisoConexionBarra(it) }
-                    }
-
-                    if (mostrarSplash) {
-                        SplashScreen(onTerminar = { mostrarSplash = false })
                     }
                 }
             }
